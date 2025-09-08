@@ -18,6 +18,8 @@ export default function App() {
   };
 
   return (
+    <>
+   
     <div className="bg-black text-white min-h-screen">
       <Navigation onNavClick={scrollToSection} refs={{ homeRef, aboutRef, projectsRef, skillsRef, contactRef }} />
       <main className="relative">
@@ -38,5 +40,6 @@ export default function App() {
         </section>
       </main>
     </div>
+    </>
   );
 }
