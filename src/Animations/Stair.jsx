@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 gsap.registerPlugin(useGSAP);
 
-const Stair = () => {
+const Stair = ({ onAnimationComplete }) => {
   const scope = useRef(null);
   
   useGSAP(() => {
@@ -14,12 +14,6 @@ const Stair = () => {
       opacity: 1,
       transformOrigin: 'top center',
       clearProps: "all"
-    });
-    
-    // Ensure content is hidden initially
-    gsap.set('.home-content', { 
-      opacity: 0,
-      clearProps: "opacity"
     });
     
     // Small delay to ensure page is fully loaded and ready
@@ -37,22 +31,18 @@ const Stair = () => {
       stagger: { amount: -0.2 },
     }, '-=0.18');
     
-    // Show content after animation completes
-    tl.to('.home-content', {
-      opacity: 1,
-      duration: 0.5,
-      ease: 'power2.out'
-    });
+    // Call the onAnimationComplete callback after animations complete
+    tl.call(onAnimationComplete, null, '-=0.1');
     
   }, { scope });
   
   return (
-    <div ref={scope} className='absolute inset-0 z-10 pointer-events-none flex overflow-hidden'>
-      <div className='stair w-1/5 bg-white h-0'></div>
-      <div className='stair w-1/5 bg-white h-0'></div>
-      <div className='stair w-1/5 bg-white h-0'></div>
-      <div className='stair w-1/5 bg-white h-0'></div>
-      <div className='stair w-1/5 bg-white h-0'></div>
+    <div ref={scope} className='absolute inset-0 z-10000 pointer-events-none flex overflow-hidden'>
+      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
+      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
+      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
+      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
+      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
     </div>
   )
 }

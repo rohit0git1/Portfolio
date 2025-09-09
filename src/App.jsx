@@ -1,10 +1,10 @@
 import { useRef } from 'react';
-import Navigation from './components/Navigation';
-import Home from './components/Home';
-import About from './components/About';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Contact from './components/Contact';
+import Navigation from './components/Navigation/Navigation';
+import Home from './components/Pages/Home';
+import About from './components/Pages/About';
+import Projects from './components/Pages/Projects';
+import Skills from './components/Pages/Skills';
+import Contact from './components/Pages/Contact';
 
 export default function App() {
   const homeRef = useRef(null);
