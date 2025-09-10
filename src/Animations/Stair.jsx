@@ -22,12 +22,14 @@ const Stair = ({ onAnimationComplete }) => {
     // Smooth entrance animation
     tl.to('.stair', {
       height: '100%',
+      z:10000,
       stagger: { amount: -0.2 }
     });
     
     // Smooth exit animation
     tl.to('.stair', {
       y: '100%',
+      z:100000,
       stagger: { amount: -0.2 },
     }, '-=0.18');
     
@@ -37,7 +39,7 @@ const Stair = ({ onAnimationComplete }) => {
   }, { scope });
   
   return (
-    <div ref={scope} className='absolute inset-0 z-10000 pointer-events-none flex overflow-hidden'>
+    <div ref={scope} className='absolute inset-0 z-100000 pointer-events-none flex overflow-hidden'>
       <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
       <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
       <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
