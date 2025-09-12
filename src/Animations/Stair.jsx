@@ -12,39 +12,46 @@ const Stair = ({ onAnimationComplete }) => {
       height: 0, 
       y: 0, 
       opacity: 1,
-      transformOrigin: 'top center',
-      clearProps: "all"
+      transformOrigin: 'top center'
     });
     
-    // Small delay to ensure page is fully loaded and ready
-    const tl = gsap.timeline({ delay: 0.1 });
+    // Create timeline with proper timing
+    const tl = gsap.timeline({
+      delay: 0.1,
+      onComplete: onAnimationComplete // Call completion callback when timeline finishes
+    });
     
     // Smooth entrance animation
     tl.to('.stair', {
       height: '100%',
-      z:10000,
-      stagger: { amount: -0.2 }
+      duration: 0.5,
+      ease: 'power2.inOut',
+      stagger: { 
+        amount: 0.2,
+        from: 'start'
+      }
     });
     
     // Smooth exit animation
     tl.to('.stair', {
       y: '100%',
-      z:100000,
-      stagger: { amount: -0.2 },
-    }, '-=0.18');
-    
-    // Call the onAnimationComplete callback after animations complete
-    tl.call(onAnimationComplete, null, '-=0.1');
+      duration: 0.5,
+      ease: 'power2.inOut',
+      stagger: { 
+        amount: 0.2,
+        from: 'end'
+      }
+    }, '+=0.2'); // Small delay before exit animation starts
     
   }, { scope });
   
   return (
     <div ref={scope} className='absolute inset-0 z-100000 pointer-events-none flex overflow-hidden'>
-      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
-      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
-      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
-      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
-      <div className='stair w-1/5 bg-[#ffe8fe] h-0'></div>
+      <div className='stair w-1/5 bg-[#fffce0] h-0'></div>
+      <div className='stair w-1/5 bg-[#fffce0] h-0'></div>
+      <div className='stair w-1/5 bg-[#fffce0] h-0'></div>
+      <div className='stair w-1/5 bg-[#fffce0] h-0'></div>
+      <div className='stair w-1/5 bg-[#fffce0] h-0'></div>
     </div>
   )
 }

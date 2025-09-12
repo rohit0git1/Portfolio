@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import SplineAnimation from "../../Animations/SplineAnimation";
 import Stair from "../../Animations/stair";
 import RotatingText from "../../Animations/RotatingText";
-import { div } from "framer-motion/client";
 const Home = () => {
   const [animationComplete, setAnimationComplete] = useState(false);
 
@@ -14,7 +13,7 @@ const Home = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setAnimationComplete(true);
-    }, 3000); // Adjust this time based on your animation duration
+    }, 2000); // Adjust this time based on your animation duration
 
     return () => clearTimeout(timer);
   }, []);
