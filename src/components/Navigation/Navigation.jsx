@@ -69,12 +69,12 @@ const Navigation = ({ onNavClick, refs }) => {
   }, []);
 
   return (
-    <nav className="z-5 fixed top-0 left-0 right-0 backdrop-blur-sm ">
-      <div className="container mx-auto px-10 py-4">
-        <div className="flex items-center justify-between">
-          <div className="text-4xl space">
+    <nav className="z-50 fixed top-0 left-0 right-0 ">
+      <div className="container mx-auto px-10 py-4 backdrop-blur-sm">
+        <div className="flex items-center justify-between ">
+          <div className="text-3xl space mt-1">
             <Shuffle
-              text="ⓇⓇ"
+              text="Portfolio"
               shuffleDirection="right"
               duration={0.35}
               animationMode="evenodd"

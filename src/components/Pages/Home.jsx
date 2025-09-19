@@ -40,21 +40,21 @@ const Home = () => {
             <h1 className="inter italic text-3xl pointer-events-none relative left-25">
               Hi,
             </h1>
-            <h1 className="worksans text-5xl font-bold pointer-events-none relative left-36">
-              <span className="inter relative">I’m </span>
+            <h1 className="worksans text-5xl font-bold pointer-events-none relative left-36 flex gap-5">
+              <span className="inter relative font-light">I’m </span>
               <span className="inter text-[#d4ff00] relative italic">
                 {" "}
                 Rohit Rajak
               </span>
             </h1>
-            <h1 className="worksans text-6xl font-light left-35 relative pointer-events-none">
-              A <span className="text-6xl">Web Developer</span>
+            <h1 className="worksans text-7xl font-light left-35 relative pointer-events-none">
+              A <span className="text-7xl">Web Developer</span>
             </h1>
             <h1 className="worksans font-light text-7xl flex gap-8 left-34 relative pointer-events-none">
               <span>Crafting</span>
               <RotatingText
                 texts={["Interactive", "Immersive", "Innovative"]}
-                mainClassName=" text-[#ff6a00] overflow-hidden justify-center rounded-lg font-normal pointer-events-none"
+                mainClassName="text-7xl text-[#ff6a00] overflow-hidden justify-center rounded-lg font-normal pointer-events-none"
                 staggerFrom={"first"}
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
