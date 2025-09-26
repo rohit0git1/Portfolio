@@ -13,17 +13,24 @@ const ScrollFloat = ({
   ease = 'back.inOut(2)',
   scrollStart = 'center bottom+=50%',
   scrollEnd = 'bottom bottom-=40%',
-  stagger = 0.03
+  stagger = 0.03,
+  as = 'div'
 }) => {
   const containerRef = useRef(null);
 
+  const Element = as;
+
   const splitText = useMemo(() => {
-    const text = typeof children === 'string' ? children : '';
-    return text.split('').map((char, index) => (
-      <span className="inline-block word" key={index}>
-        {char === ' ' ? '\u00A0' : char}
-      </span>
-    ));
+    // Handle both string and JSX children
+    if (typeof children === 'string') {
+      return children.split('').map((char, index) => (
+        <span className="inline-block word" key={index}>
+          {char === ' ' ? '\u00A0' : char}
+        </span>
+      ));
+    }
+    // If children is JSX (like an h1), return it as is
+    return children;
   }, [children]);
 
   useEffect(() => {
@@ -32,41 +39,44 @@ const ScrollFloat = ({
 
     const scroller = scrollContainerRef && scrollContainerRef.current ? scrollContainerRef.current : window;
 
-    const charElements = el.querySelectorAll('.inline-block');
-
-    gsap.fromTo(
-      charElements,
-      {
-        willChange: 'opacity, transform',
-        opacity: 0,
-        yPercent: 120,
-        scaleY: 2.3,
-        scaleX: 0.7,
-        transformOrigin: '50% 0%'
-      },
-      {
-        duration: animationDuration,
-        ease: ease,
-        opacity: 1,
-        yPercent: 0,
-        scaleY: 1,
-        scaleX: 1,
-        stagger: stagger,
-        scrollTrigger: {
-          trigger: el,
-          scroller,
-          start: scrollStart,
-          end: scrollEnd,
-          scrub: true
+    // Only animate if the children is a string
+    if (typeof children === 'string') {
+      const charElements = el.querySelectorAll('.inline-block');
+      
+      gsap.fromTo(
+        charElements,
+        {
+          willChange: 'opacity, transform',
+          opacity: 0,
+          yPercent: 120,
+          scaleY: 2.3,
+          scaleX: 0.7,
+          transformOrigin: '50% 0%'
+        },
+        {
+          duration: animationDuration,
+          ease: ease,
+          opacity: 1,
+          yPercent: 0,
+          scaleY: 1,
+          scaleX: 1,
+          stagger: stagger,
+          scrollTrigger: {
+            trigger: el,
+            scroller,
+            start: scrollStart,
+            end: scrollEnd,
+            scrub: true
+          }
         }
-      }
-    );
-  }, [scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger]);
+      );
+    }
+  }, [children, scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger]);
 
   return (
-    <h2 ref={containerRef} className={`my-5 overflow-hidden ${containerClassName}`}>
+    <Element ref={containerRef} className={`my-5 overflow-hidden ${containerClassName}`}>
       <span className={`inline-block text-[clamp(1.6rem,4vw,3rem)] font-medium leading-[1.5] text-[#d4ff00] ${textClassName}`}>{splitText}</span>
-    </h2>
+    </Element>
   );
 };
 
