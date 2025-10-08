@@ -35,8 +35,8 @@ const databaseLogos = [
 
 const Skills = () => {
   return (
-    <div className="w-full bg-black text-white py-20">
-      <div className="container mx-auto px-4">
+    <div className="w-full bg-black text-white py-10">
+      <div className="container px-10">
         <div className="mb-16">
           <ScrollFloat
             animationDuration={1}
