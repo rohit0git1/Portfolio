@@ -80,7 +80,6 @@ const useImageLoader = (seqRef, onLoad, dependencies) => {
 const useScrollBasedAnimation = (trackRef, speed, direction, isScrollBased, seqWidth, isHovered, pauseOnHover) => {
   const animationRef = useRef(null);
   const offsetRef = useRef(0);
-  const velocityRef = useRef(0);
   const lastScrollDirectionRef = useRef(1); // 1 for down, -1 for up
   const lastScrollProgressRef = useRef(0);
   const rafRef = useRef(null);
@@ -96,7 +95,7 @@ const useScrollBasedAnimation = (trackRef, speed, direction, isScrollBased, seqW
     const baseVelocity = magnitude * directionMultiplier;
     
     // Function to run the animation loop
-    const runAnimation = (timestamp) => {
+    const runAnimation = () => {
       if (isScrollingRef.current) {
         // If actively scrolling, don't run the automatic animation
         rafRef.current = requestAnimationFrame(runAnimation);
@@ -171,7 +170,7 @@ const useScrollBasedAnimation = (trackRef, speed, direction, isScrollBased, seqW
         rafRef.current = null;
       }
     };
-  }, [speed, direction, isScrollBased, seqWidth, isHovered, pauseOnHover]);
+  }, [trackRef, speed, direction, isScrollBased, seqWidth, isHovered, pauseOnHover]);
 };
 
 // Keep the original animation loop for non-scroll-based animations
@@ -259,8 +258,7 @@ export const CustomLogoLoop = memo(
     ariaLabel = 'Partner logos',
     className,
     style,
-    scrollBased = false,
-    reverseOnScroll = false
+    scrollBased = false
   }) => {
     const containerRef = useRef(null);
     const trackRef = useRef(null);
@@ -294,10 +292,8 @@ export const CustomLogoLoop = memo(
 
     useAnimationLoop(trackRef, targetVelocity, seqWidth, isHovered, pauseOnHover, scrollBased);
     
-    // Use scroll-based animation if enabled
-    if (scrollBased) {
-      useScrollBasedAnimation(trackRef, speed, direction, scrollBased, seqWidth, isHovered, pauseOnHover);
-    }
+    // Scroll-based animation (internally no-ops when disabled)
+    useScrollBasedAnimation(trackRef, speed, direction, scrollBased, seqWidth, isHovered, pauseOnHover);
 
     const cssVariables = useMemo(
       () => ({

@@ -1,4 +1,5 @@
 import ScrollFloat from "../../Animations/ScrollFloat";
+// eslint-disable-next-line no-unused-vars -- false positive: used as motion.div / motion.a in JSX below
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
