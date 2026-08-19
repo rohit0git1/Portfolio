@@ -43,7 +43,7 @@ const Contact = () => {
 
   return (
     <div className="w-full h-screen bg-black flex flex-col">
-      <div className="container px-10 py-10 sm:px-6 flex-grow">
+      <div className="container px-10 py-10 sm:px-10 flex-grow">
         <h1 className="text-5xl font-bold text-[#d4ff00] worksans mb-6 sm:mb-10">
           <ScrollFloat
             animationDuration={1}
@@ -64,6 +64,9 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-base sm:text-lg text-white max-w-3xl mx-auto"
           >
+            <p className="text-3xl text-[#d4ff00] font-normal italic mb-6 sm:mb-8 text-center justify-center">
+              Learn Today, Build Today Because Tomorrow Never Comes
+            </p>
             <p className="text-xl sm:text-2xl text-[#fffce0] font-light mb-6 sm:mb-8 text-center justify-center">
               I'm passionate about creating digital experiences that make a difference. Whether you have a project in mind, want to collaborate, or just want to say hello, I'd love to hear from you. Let's connect and discuss how we can bring your ideas to life.
             </p>
@@ -130,7 +133,7 @@ const Contact = () => {
             {/* Resume Button */}
             <div className="flex justify-center mt-4 sm:mt-5">
               <motion.a
-                href="/resume.pdf"
+                href="https://drive.google.com/file/d/1pt679PmAjfRFhyfNTnkzCVvAaXEjqNF-/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="space rounded-full text-white relative overflow-hidden transition-colors mt-5 inline-block"

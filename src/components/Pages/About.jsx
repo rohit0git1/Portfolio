@@ -1,140 +1,104 @@
-import React, { useEffect, useRef } from "react";
-import profileImage from "../../photo/IMG_20230831_014600_060.jpg";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ScrollFloat from "../../Animations/ScrollFloat";
+import PhotoContainer from "../About/PhotoContainer";
+import AboutContent from "../About/AboutContent";
 
-// Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  const imageRef = useRef(null);
   const sectionRef = useRef(null);
-  const lineRefs = useRef([]);
-
-  // Helper function to add refs for text lines
-  const addToLineRefs = (el) => {
-    if (el && !lineRefs.current.includes(el)) {
-      lineRefs.current.push(el);
-    }
-  };
+  const textRef = useRef(null);
+  const wrapperRef = useRef(null);
+  const coverRef = useRef(null);
+  const lipRef = useRef(null);
+  const curlShadowRef = useRef(null);
+  const rollRef = useRef(null);
+  const rollShadowRef = useRef(null);
 
   useEffect(() => {
-    const imageElement = imageRef.current;
-    const sectionElement = sectionRef.current;
-    const lineElements = lineRefs.current;
+    const ctx = gsap.context(() => {
+      const reveal = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+trigger: textRef.current,
+          start: "top bottom",
+          end: () => {
+            const sectionTop = sectionRef.current.getBoundingClientRect().top;
+            const textTop = textRef.current.getBoundingClientRect().top;
+            return `top top+=${Math.round(textTop - sectionTop)}px`;
+          },
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
 
-    // Set initial states
-    gsap.set(lineElements, {
-      opacity: 0,
-      y: 50,
-    });
+      // Initial states
+      gsap.set(wrapperRef.current, { yPercent: 0 });
+      gsap.set(lipRef.current, {
+        rotateX: 12,
+        translateZ: 8,
+        transformOrigin: "top center",
+      });
+      gsap.set(curlShadowRef.current, { opacity: 1 });
+      gsap.set(rollRef.current, { scaleX: 1, scaleY: 1, opacity: 1 });
+      gsap.set(rollShadowRef.current, { opacity: 1 });
 
-    // Set initial state for poster unroll effect
-    gsap.set(imageElement, {
-      transformOrigin: "top center",
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)", // Completely hidden at start
-      scaleY: 0,
-    });
+      // 0% -> 100%: the paper wrapper travels down, exposing the photo from the top
+      reveal.to(wrapperRef.current, { yPercent: 100, duration: 1 }, 0);
 
-    // Create scroll trigger for poster unroll effect
-    ScrollTrigger.create({
-      trigger: sectionElement,
-      start: "top 90%", // When top of section hits 80% of viewport
-      end: "bottom 100%", // When bottom of section hits 20% of viewport
-      scrub: 1.5, // Smooth scrubbing with slight delay for cinematic feel
-      onUpdate: (self) => {
-        // Calculate progress (0 to 1)
-        const progress = self.progress;
+      // 0% -> 80%: the paper flattens as it unrolls
+      reveal
+        .to(lipRef.current, { rotateX: 0, translateZ: 0, duration: 0.8 }, 0)
+        .to(curlShadowRef.current, { opacity: 0, duration: 0.8 }, 0);
 
-        // Calculate how many lines should be visible based on scroll progress
-        const totalLines = lineElements.length;
-        const visibleLines = Math.floor(progress * (totalLines + 2)); // +2 to account for extra animation time
+      // 80% -> 100%: the roll flattens into nothing and its shadow fades away
+      reveal
+        .to(
+          rollRef.current,
+          {
+            scaleY: 0.05,
+            scaleX: 1.02,
+            opacity: 0,
+            transformOrigin: "50% 50%",
+            duration: 0.2,
+            ease: "power2.in",
+          },
+          0.8
+        )
+        .to(rollShadowRef.current, { opacity: 0, duration: 0.2 }, 0.8);
 
-        // Animate each line individually
-        lineElements.forEach((line, index) => {
-          // Calculate when this line should start appearing
-          const lineStart = index / totalLines;
-          const lineEnd = (index + 1) / totalLines;
+      // About content fades in together with the paper unroll (0% -> 100%)
+      reveal.fromTo(
+        ".about-content-item",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.05 },
+        0.05
+      );
+    }, sectionRef);
 
-          // Calculate line progress (0 to 1) based on scroll progress
-          let lineProgress = 0;
-          if (progress > lineStart) {
-            lineProgress = Math.min(
-              1,
-              (progress - lineStart) / (lineEnd - lineStart)
-            );
-          }
+    // Re-measure trigger positions once webfonts finish loading (they shift layout)
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
 
-          gsap.to(line, {
-            opacity: lineProgress,
-            y: 50 * (1 - lineProgress),
-            duration: 0.1,
-            ease: "none",
-          });
-        });
-
-        // Poster unroll effect with easing for realistic feel
-        const unrollProgress = Math.min(1, progress * 1.2); // Slightly exceed 1 for smooth completion
-        gsap.to(imageElement, {
-          clipPath: `polygon(0% 0%, 100% 0%, 100% ${unrollProgress * 100}%, 0% ${unrollProgress * 100}%)`,
-          scaleY: unrollProgress,
-          duration: 0.1,
-          ease: "power2.out", // Subtle easing for cinematic feel
-        });
-      },
-    });
-
-    // Cleanup function
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div 
+    <div
       ref={sectionRef}
-      className="w-full h-screen bg-black flex px-9 py-20 gap-5 place-content-center items-center"
+      className="w-full h-screen bg-black flex flex-col md:flex-row px-5 md:px-9 pt-16 pb-20 gap-5 place-content-center items-center overflow-hidden"
     >
-      <div className="max-w-4xl worksans">
-        <h1 className="text-4xl font-bold text-[#d4ff00] worksans mb-16">
-          <ScrollFloat
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
-          >
-            About Me
-          </ScrollFloat>
-        </h1>
-        <div className="text-3xl text-[#fffce0] flex flex-col gap-3 font-light">
-          <p ref={addToLineRefs} className="block">
-            I'm Rohit Rajak, a motivated and curious developer with a strong
-            focus on frontend development. I enjoy transforming ideas into
-            interactive, responsive, and visually appealing web applications
-            using React.js, JavaScript, and Tailwind CSS.
-          </p>
-          <p ref={addToLineRefs} className="block">
-            Beyond coding, what drives me is the challenge of solving problems
-            and continuously learning. I've recently started exploring backend
-            development, aiming to grow into a well-rounded full-stack developer
-            who can build complete, scalable solutions.
-          </p>
-          <p ref={addToLineRefs} className="block">
-            I believe in writing clean code, designing with users in mind, and
-            staying adaptable in an ever-evolving tech world. My goal is to keep
-            improving every day and contribute to projects that create
-            meaningful digital experiences.
-          </p>
-        </div>
-      </div>
-      <div className="w-1/3 flex items-center justify-center rounded mt-40">
-        <img
-          ref={imageRef}
-          src={profileImage}
-          alt="Rohit Rajak"
-          className="w-full h-auto max-h-[70vh] object-cover rounded"
+      <AboutContent contentRef={textRef} />
+      <div className="w-full md:w-1/3 flex items-center justify-center md:mt-26">
+        <PhotoContainer
+          wrapperRef={wrapperRef}
+          coverRef={coverRef}
+          lipRef={lipRef}
+          curlShadowRef={curlShadowRef}
+          rollRef={rollRef}
+          rollShadowRef={rollShadowRef}
         />
       </div>
     </div>

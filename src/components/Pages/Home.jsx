@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from "react";
-import SplineAnimation from "../../Animations/SplineAnimation";
-import Stair from "../../Animations/stair";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+import Stair from "../../Animations/Stair";
 import RotatingText from "../../Animations/RotatingText";
+
+// Code-split the heavy Spline WebGL runtime so it never blocks the intro animation on page load
+const SplineAnimation = lazy(() => import("../../Animations/SplineAnimation"));
 const Home = () => {
   const [animationComplete, setAnimationComplete] = useState(false);
 
@@ -13,7 +15,7 @@ const Home = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setAnimationComplete(true);
-    }, 2000); // Adjust this time based on your animation duration
+    }, 2500); // Adjust this time based on your animation duration
 
     return () => clearTimeout(timer);
   }, []);
@@ -22,15 +24,24 @@ const Home = () => {
     <>
     <div className="absolute z-10 h-10 w-40 bg-black bottom-5 right-5 pointer-event-none"></div>
       <div className="relative min-h-screen overflow-hidden">
-        {/* Spline Animation Background */}
+        {/* Spline Animation Background - mounts only after the intro so its 4MB runtime
+            never competes with the stair animation on the main thread */}
         <div className="absolute inset-0 z-0">
-          <SplineAnimation />
+          {animationComplete ? (
+            <Suspense fallback={<div className="w-full h-full bg-black" />}>
+              <SplineAnimation />
+            </Suspense>
+          ) : (
+            <div className="w-full h-full bg-black" />
+          )}
         </div>
 
-        {/* Stair Animation Container - contained within Home section */}
-        <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          <Stair onAnimationComplete={handleAnimationComplete} />
-        </div>
+        {/* Stair Animation Container - unmounted once the intro finishes */}
+        {!animationComplete && (
+          <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+            <Stair onAnimationComplete={handleAnimationComplete} />
+          </div>
+        )}
 
         {/* Content Container - only show when animations are complete */}
         

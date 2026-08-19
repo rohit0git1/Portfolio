@@ -247,7 +247,7 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, isHovered, pauseOn
 export const CustomLogoLoop = memo(
   ({
     logos,
-    speed = 120,
+    speed = 100,
     direction = 'left',
     width = '100%',
     logoHeight = 28,

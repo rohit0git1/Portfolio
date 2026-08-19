@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Hide the page scrollbar while keeping scroll functionality */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
 .worksans {
   font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "liga" 1, "kern" 1;
